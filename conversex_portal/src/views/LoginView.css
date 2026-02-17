@@ -1,0 +1,160 @@
+/* LoginView.css */
+
+/* RNF-01: Estética Emocional - Paleta de colores vibrantes y formas orgánicas */
+.login-view {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    /* Fallback */
+    height: 100dvh;
+    /* Dynamic viewport height for mobile */
+    width: 100vw;
+    background-image: url('../assets/login_background.svg');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    align-items: center;
+    justify-content: space-between;
+    padding: 2rem;
+    box-sizing: border-box;
+    font-family: 'Outfit', sans-serif;
+    color: #333;
+    overflow-y: auto;
+    /* Allow scrolling on very small screens */
+}
+
+/* Header & Logo */
+.login-header {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    min-height: 160px;
+    /* Prevent squashing on short screens */
+}
+
+.logo-placeholder {
+    /* RIU-01: Imagen enmarcada en blanco con bordes redondeados */
+    width: clamp(100px, 30vw, 150px);
+    height: clamp(100px, 30vw, 150px);
+    background-color: white;
+    border-radius: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+    transition: all 0.3s ease;
+}
+
+.logo-text {
+    font-weight: bold;
+    color: #aaa;
+    font-size: 1.2rem;
+}
+
+/* Body & Buttons */
+.login-body {
+    flex: 1.5;
+    /* Adjusted ratio for better visual centering */
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+    /* Align from top of this section */
+    width: 100%;
+    padding-top: 2rem;
+}
+
+.button-group {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    max-width: 300px;
+    gap: 20px;
+    /* Use gap instead of spacer div */
+}
+
+/* Spacer div removal - handled by gap */
+.spacer {
+    display: none;
+}
+
+.primary-button {
+    /* RIU-02: Botones amarillos centrados verticalmente */
+    background-color: #ffd700;
+    color: #333;
+    border: none;
+    padding: 15px 30px;
+    font-size: 1.2rem;
+    font-weight: bold;
+    border-radius: 50px;
+    cursor: pointer;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    transition: transform 0.2s ease, box-shadow 0.2s ease, background-color 0.2s;
+    width: 100%;
+    text-align: center;
+}
+
+.primary-button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 12px rgba(0, 0, 0, 0.15);
+    background-color: #ffcc00;
+}
+
+.primary-button:active {
+    transform: translateY(0);
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+/* Footer & Links */
+.login-footer {
+    flex: 0 0 auto;
+    padding-bottom: 3vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+}
+
+.footer-link {
+    color: #555;
+    text-decoration: none;
+    font-size: 0.9rem;
+    font-weight: 500;
+    transition: color 0.2s;
+    background: rgba(255, 255, 255, 0.5);
+    /* Better readability on bg */
+    padding: 4px 8px;
+    border-radius: 4px;
+}
+
+.footer-link:hover {
+    color: #000;
+    background: rgba(255, 255, 255, 0.8);
+    text-decoration: none;
+}
+
+.separator {
+    color: #444;
+}
+
+/* Mobile Responsiveness */
+@media (max-height: 600px) {
+    .login-view {
+        padding: 1rem;
+    }
+
+    .login-header {
+        min-height: 120px;
+    }
+
+    .login-body {
+        padding-top: 1rem;
+    }
+
+    .primary-button {
+        padding: 12px 20px;
+        font-size: 1rem;
+    }
+}
