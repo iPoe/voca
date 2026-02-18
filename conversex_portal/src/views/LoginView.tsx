@@ -1,7 +1,11 @@
 import React from 'react';
 import './LoginView.css';
 
-const LoginView: React.FC = () => {
+interface LoginViewProps {
+    onNavigate: () => void;
+}
+
+const LoginView: React.FC<LoginViewProps> = ({ onNavigate }) => {
     return (
         <div className="login-view">
             <header className="login-header">
@@ -14,11 +18,11 @@ const LoginView: React.FC = () => {
             <main className="login-body">
                 {/* RIU-02: Botonera Principal - Botones amarillos centrados verticalmente */}
                 <div className="button-group">
-                    <button className="primary-button" onClick={() => console.log('Crear Partida')}>
+                    <button className="primary-button" onClick={onNavigate}>
                         Crear Partida
                     </button>
-                    <div className="spacer"></div>
-                    <button className="primary-button" onClick={() => console.log('Unirme')}>
+
+                    <button className="primary-button" onClick={onNavigate}>
                         Unirme
                     </button>
                 </div>
